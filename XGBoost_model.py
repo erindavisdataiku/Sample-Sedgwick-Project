@@ -3,6 +3,8 @@ import xgboost as xgb
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import classification_report, accuracy_score
+import pickle
+import os
 
 # 1. Load the dataset
 print("Loading data...")
@@ -73,18 +75,11 @@ print("\n--- FINAL RESULTS ---")
 print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
 print(classification_report(y_test, y_pred))
 
-# Add this to the end of your existing script
-import matplotlib.pyplot as plt
+# 8. Save the model locally
+print(f"Saving model to {os.getcwd()}...", flush=True) 
 
-# 8. Feature Importance Diagnosis
-print("\n--- TOP 10 PREDICTIVE FEATURES ---")
+# We put the filename directly inside the open() function here
+with open('xgboost_model.pkl', 'wb') as file:
+    pickle.dump(model, file)
 
-# For the sklearn wrapper, we use feature_importances_
-importances = model.feature_importances_
-feature_names = X_train.columns
-
-# Create a list of (feature, score) tuples and sort them
-feature_importance_list = sorted(zip(feature_names, importances), key=lambda x: x[1], reverse=True)
-
-for name, score in feature_importance_list[:10]:
-    print(f"{name}: {score:.4f}")
+print("!!! MODEL SAVED SUCCESSFULLY !!!", flush=True)
