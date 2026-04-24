@@ -80,8 +80,8 @@ print(classification_report(y_test, y_pred))
 
 # 7. Save the entire Pipeline
 # This saves the Scaler, the Category list, AND the Model in one file.
-model_filename = 'full_pipeline.pkl'
-with open(model_filename, 'wb') as file:
-    pickle.dump(pipeline, file)
+#model_filename = 'full_pipeline.pkl'
+#with open(model_filename, 'wb') as file:
+#    pickle.dump(pipeline, file)
 
-print(f"!!! PIPELINE SAVED SUCCESSFULLY TO {model_filename} !!!")
+#print(f"!!! PIPELINE SAVED SUCCESSFULLY TO {model_filename} !!!")
